@@ -9,10 +9,13 @@ const MODRINTH_PROJECT_ID = process.env.MODRINTH_PROJECT_ID || 'GSDqwXdk';
 const CURSEFORGE_TOKEN = process.env.CURSEFORGE_TOKEN || '';
 const CURSEFORGE_PROJECT_ID = process.env.CURSEFORGE_PROJECT_ID || '1658041';
 
+const MOD_VERSION = fs.readFileSync('stonecutter.properties.toml', 'utf-8')
+  .match(/^mod\.version\s*=\s*"([^"]+)"/m)?.[1] || '1.1.1';
+
 function getChangelog() {
   try {
     const full = fs.readFileSync('CHANGELOG.md', 'utf-8');
-    const start = full.indexOf('## [1.1.0]');
+    const start = full.indexOf(`## [${MOD_VERSION}]`);
     if (start !== -1) {
       const end = full.indexOf('---', start);
       return (end !== -1 ? full.slice(start, end) : full.slice(start)).trim();
@@ -28,9 +31,33 @@ const changelog = getChangelog();
 
 const targets = [
   {
-    file: 'build/libs/quickglance-fabric-1.1.0+26.3.jar',
-    name: 'QuickGlance 1.1.0 (Fabric 26.3)',
-    versionNumber: '1.1.0+fabric-26.3',
+    file: `build/libs/quickglance-fabric-${MOD_VERSION}+26.4.1.jar`,
+    name: `QuickGlance ${MOD_VERSION} (Fabric 26.4.1)`,
+    versionNumber: `${MOD_VERSION}+fabric-26.4.1`,
+    modrinth: {
+      loaders: ['fabric', 'quilt'],
+      gameVersions: ['26.4.1'],
+    },
+    curseforge: {
+      gameVersionNames: ['Client', 'Server', 'Fabric', 'Quilt', '26.4.1'],
+    },
+  },
+  {
+    file: `build/libs/quickglance-neoforge-${MOD_VERSION}+26.4.1.jar`,
+    name: `QuickGlance ${MOD_VERSION} (NeoForge 26.4.1)`,
+    versionNumber: `${MOD_VERSION}+neoforge-26.4.1`,
+    modrinth: {
+      loaders: ['neoforge'],
+      gameVersions: ['26.4.1'],
+    },
+    curseforge: {
+      gameVersionNames: ['Client', 'Server', 'NeoForge', '26.4.1'],
+    },
+  },
+  {
+    file: `build/libs/quickglance-fabric-${MOD_VERSION}+26.3.jar`,
+    name: `QuickGlance ${MOD_VERSION} (Fabric 26.3)`,
+    versionNumber: `${MOD_VERSION}+fabric-26.3`,
     modrinth: {
       loaders: ['fabric', 'quilt'],
       gameVersions: ['26.3'],
@@ -40,9 +67,9 @@ const targets = [
     },
   },
   {
-    file: 'build/libs/quickglance-neoforge-1.1.0+26.3.jar',
-    name: 'QuickGlance 1.1.0 (NeoForge 26.3)',
-    versionNumber: '1.1.0+neoforge-26.3',
+    file: `build/libs/quickglance-neoforge-${MOD_VERSION}+26.3.jar`,
+    name: `QuickGlance ${MOD_VERSION} (NeoForge 26.3)`,
+    versionNumber: `${MOD_VERSION}+neoforge-26.3`,
     modrinth: {
       loaders: ['neoforge'],
       gameVersions: ['26.3'],
@@ -52,9 +79,9 @@ const targets = [
     },
   },
   {
-    file: 'build/libs/quickglance-fabric-1.1.0+1.21.1.jar',
-    name: 'QuickGlance 1.1.0 (Fabric 1.21.1)',
-    versionNumber: '1.1.0+fabric-1.21.1',
+    file: `build/libs/quickglance-fabric-${MOD_VERSION}+1.21.1.jar`,
+    name: `QuickGlance ${MOD_VERSION} (Fabric 1.21.1)`,
+    versionNumber: `${MOD_VERSION}+fabric-1.21.1`,
     modrinth: {
       loaders: ['fabric', 'quilt'],
       gameVersions: ['1.21', '1.21.1'],
@@ -64,9 +91,9 @@ const targets = [
     },
   },
   {
-    file: 'build/libs/quickglance-neoforge-1.1.0+1.21.1.jar',
-    name: 'QuickGlance 1.1.0 (NeoForge 1.21.1)',
-    versionNumber: '1.1.0+neoforge-1.21.1',
+    file: `build/libs/quickglance-neoforge-${MOD_VERSION}+1.21.1.jar`,
+    name: `QuickGlance ${MOD_VERSION} (NeoForge 1.21.1)`,
+    versionNumber: `${MOD_VERSION}+neoforge-1.21.1`,
     modrinth: {
       loaders: ['neoforge'],
       gameVersions: ['1.21', '1.21.1'],
@@ -76,9 +103,9 @@ const targets = [
     },
   },
   {
-    file: 'build/libs/quickglance-fabric-1.1.0+1.20.1.jar',
-    name: 'QuickGlance 1.1.0 (Fabric 1.20.1)',
-    versionNumber: '1.1.0+fabric-1.20.1',
+    file: `build/libs/quickglance-fabric-${MOD_VERSION}+1.20.1.jar`,
+    name: `QuickGlance ${MOD_VERSION} (Fabric 1.20.1)`,
+    versionNumber: `${MOD_VERSION}+fabric-1.20.1`,
     modrinth: {
       loaders: ['fabric', 'quilt'],
       gameVersions: ['1.20.1'],
@@ -122,7 +149,7 @@ async function publishModrinth(target) {
     method: 'POST',
     headers: {
       'Authorization': MODRINTH_TOKEN,
-      'User-Agent': 'pixiemays/QuickGlance/1.1.0 (github.com/pixiemays/QuickGlance)',
+      'User-Agent': `pixiemays/QuickGlance/${MOD_VERSION} (github.com/pixiemays/QuickGlance)`,
     },
     body: form,
   });
@@ -178,7 +205,7 @@ async function publishCurseForge(target) {
 }
 
 async function main() {
-  console.log(`Publishing QuickGlance 1.1.0... (Platform filter: ${PLATFORM_ARG})`);
+  console.log(`Publishing QuickGlance ${MOD_VERSION}... (Platform filter: ${PLATFORM_ARG})`);
   console.log(`Changelog preview: ${changelog.substring(0, 100)}...`);
 
   const runModrinth = PLATFORM_ARG === 'all' || PLATFORM_ARG === 'modrinth';

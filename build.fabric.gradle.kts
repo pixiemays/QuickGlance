@@ -88,6 +88,8 @@ tasks.processResources {
         "minecraft" to sc.properties.get<String>("mod.mc_compat")
     )
 
+    inputs.properties(props)
+
     filesMatching("fabric.mod.json") {
         expand(props)
     }

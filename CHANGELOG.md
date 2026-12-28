@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.1] - 2026-12-28
+
+### Added
+- **Minecraft 26.4.1 support**: Added Fabric and NeoForge builds for Minecraft 26.4.1.
+
+### Changed
+- Updated HUD registration for Minecraft 26.4+ (`HudElement` on Fabric, `RegisterHudLayersEvent` / `VanillaHudLayers` / `HudLayer` on NeoForge).
+- Replaced removed `Mth.clamp` calls with Kotlin `coerceIn` across all supported versions.
+- Updated build toolchain for 26.4.1 compatibility (Gradle 9.9.4, Fabric Loom 1.20.2, `loom-back-compat` 0.4.4, ModDevGradle 2.0.152).
+
+---
+
 ## [1.1.0] - 2026-10-19
 
 ### Added

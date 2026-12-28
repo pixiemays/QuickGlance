@@ -19,10 +19,15 @@ import net.minecraft.resources.ResourceLocation as ResourceLocation
 /*import net.neoforged.api.distmarker.Dist
 import net.neoforged.bus.api.SubscribeEvent
 import net.neoforged.fml.common.EventBusSubscriber
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent
 import net.minecraft.resources.ResourceLocation
+*///? }
+//? if neoforge && >=26.4 {
+/*import net.neoforged.neoforge.client.event.RegisterHudLayersEvent
+import net.neoforged.neoforge.client.gui.VanillaHudLayers
+*///? } elif neoforge {
+/*import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers
 *///? }
 import org.pixiemays.quickglance.network.FurnaceSyncPayload
 
@@ -74,6 +79,18 @@ object QuickglanceNeoForgeClient {
         }
     }
 
+    //? if >=26.4 {
+    @JvmStatic
+    @SubscribeEvent
+    fun registerLayers(event: RegisterHudLayersEvent) {
+        event.registerAbove(
+            VanillaHudLayers.HOTBAR,
+            ResourceLocation.fromNamespaceAndPath("quickglance", "furnace_hud")
+        ) { graphics ->
+            QuickglanceHud.render(graphics)
+        }
+    }
+    //? } else {
     @JvmStatic
     @SubscribeEvent
     fun registerLayers(event: RegisterGuiLayersEvent) {
@@ -84,5 +101,6 @@ object QuickglanceNeoForgeClient {
             QuickglanceHud.render(graphics)
         }
     }
+    //? }
 }
 *///? }

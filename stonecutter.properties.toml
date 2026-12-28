@@ -2,14 +2,14 @@
 mod.id = "quickglance"
 mod.name = "QuickGlance"
 mod.group = "org.pixiemays"
-mod.version = "1.1.0"
+mod.version = "1.1.1"
 mod.description = "A minimalist HUD that allows you to see resources and fuel inside the furnaces without opening them."
 mod.authors = "pixiemays"
 mod.license = "GPL-3.0"
 
 deps.fabric_loader = "0.20.0"
 deps.kotlin_loader = "1.13.13+kotlin.2.4.10"
-loomx.loom_version = "1.18-SNAPSHOT"
+loomx.loom_version = "1.20.2"
 
 ["1.20.1"]
 mod.mc_releases = ["1.20.1"]
@@ -49,3 +49,18 @@ mod.mc_compat = "[26.3, 26.4)"
 deps.neo_loader = "26.3.0.13-beta"
 deps.midnightlib = "1.10.0+26.3-neoforge"
 deps.kff = "6.4.0"
+
+["26.4.1"]
+mod.mc_releases = ["26.4.1"]
+
+[fabric."26.4.1"]
+mod.mc_compat = ">=26.4.1"
+deps.fabric_api = "0.170.1+26.4.1"
+deps.midnightlib = "1.10.1+26.4-fabric"
+deps.fabric_kotlin = "1.13.13+kotlin.2.4.10"
+
+[neoforge."26.4.1"]
+mod.mc_compat = "[26.4.1, 26.5)"
+deps.neo_loader = "26.4.1.7-beta"
+deps.midnightlib = "1.10.1+26.4-neoforge"
+deps.kff = "6.6.0"

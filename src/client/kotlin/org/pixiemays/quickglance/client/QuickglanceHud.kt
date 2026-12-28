@@ -26,7 +26,13 @@ object QuickglanceHud {
     private var disappearedAt = 0L
     private var lastSeenTime = 0L
 
-    //? if fabric && >=26.1 {
+    //? if fabric && >=26.4 {
+    /*fun hudLayer(): HudElement {
+        return HudElement { graphics: GuiGraphicsExtractor ->
+            render(graphics)
+        }
+    }
+    *///? } elif fabric && >=26.1 {
     /*fun hudLayer(): HudElement {
         return HudElement { graphics: GuiGraphicsExtractor, _ ->
             render(graphics)
@@ -89,12 +95,12 @@ object QuickglanceHud {
         var progress = 0f
         if (isLooking) {
             val elapsed = (now - appearedAt).toFloat()
-            val rawProgress = Mth.clamp(elapsed / animDurationMs, 0f, 1f)
+            val rawProgress = (elapsed / animDurationMs).coerceIn(0f, 1f)
             val inv = 1f - rawProgress
             progress = 1f - (inv * inv * inv)
         } else {
             val elapsed = (now - disappearedAt).toFloat()
-            val rawProgress = Mth.clamp(elapsed / animDurationMs, 0f, 1f)
+            val rawProgress = (elapsed / animDurationMs).coerceIn(0f, 1f)
             val inv = 1f - rawProgress
             progress = (inv * inv * inv)
         }
@@ -112,7 +118,7 @@ object QuickglanceHud {
         val startY = centerY - QuickglanceConfig.offsetY
 
         val baseAlpha = 0x90
-        val animAlpha = Mth.clamp((baseAlpha * progress).toInt(), 0, 255)
+        val animAlpha = (baseAlpha * progress).toInt().coerceIn(0, 255)
         val fillColor = (animAlpha shl 24) or 0x000000
 
         val scale = Mth.lerp(progress, 0.0f, 1.0f)

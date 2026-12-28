@@ -3,7 +3,7 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
     kotlin("jvm")
-    id("net.neoforged.moddev") version "2.0.147"
+    id("net.neoforged.moddev") version "2.0.152"
 }
 
 version = "${property("mod.version")}+${sc.current.version}"
@@ -106,6 +106,8 @@ tasks.processResources {
         "version" to project.version.toString(),
         "minecraft" to sc.properties.get<String>("mod.mc_compat")
     )
+
+    inputs.properties(props)
 
     filesMatching("META-INF/neoforge.mods.toml") {
         expand(props)

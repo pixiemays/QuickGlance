@@ -37,6 +37,7 @@
 
 | Minecraft Version | Fabric | Quilt | NeoForge |
 |---|:---:|:---:|:---:|
+| **26.4.1** | Yes | Yes | Yes |
 | **26.3** | Yes | Yes | Yes |
 | **1.21 / 1.21.1** | Yes | Yes | Yes |
 | **1.20.1** | Yes | Yes | — |
@@ -95,7 +96,7 @@ Commands:
 git clone https://github.com/pixiemays/QuickGlance.git
 cd QuickGlance
 
-# Build all versions (Fabric + NeoForge across 26.3, 1.21.1, 1.20.1)
+# Build all versions (Fabric + NeoForge across 26.4.1, 26.3, 1.21.1, 1.20.1)
 ./gradlew buildAll
 
 # Or build an active Stonecutter target
